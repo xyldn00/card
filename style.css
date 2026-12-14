@@ -81,10 +81,6 @@ header {
     transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.card.is-flipped {
-    transform: rotateY(180deg);
-}
-
 .card-face {
     position: absolute;
     inset: 0;
@@ -92,23 +88,60 @@ header {
     height: 100%;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    user-select: none;
+}
+
+.card-front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+.card-surface {
+    width: 100%;
+    height: 100%;
     border-radius: 18px;
     border: 1.5px solid #2b2d30;
     outline: 1px solid rgba(43, 45, 48, 0.2);
     outline-offset: -8px;
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
     overflow: hidden;
-    user-select: none;
+    position: relative;
+}
+
+.card-front .card-surface {
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eceef2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 42px 28px;
+}
+
+.card-back .card-surface {
+    background:
+        radial-gradient(circle at 12% 92%, rgba(255, 134, 130, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 42% 18%, rgba(173, 242, 166, 0.88) 0%, transparent 55%),
+        radial-gradient(circle at 92% 88%, rgba(255, 255, 255, 0.95) 0%, transparent 48%),
+        linear-gradient(125deg, #74cdf7 0%, #99e5db 48%, #83ccf5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 52px 64px 30px;
+    text-align: center;
 }
 
 .glare {
     position: absolute;
     inset: 0;
-    pointer-events: none; 
+    pointer-events: none;
     z-index: 20;
     opacity: var(--glare-opacity);
     transition: opacity 0.35s ease;
-    background: 
+    background:
         radial-gradient(
             circle 340px at var(--glare-x) var(--glare-y),
             rgba(255, 255, 255, 0.72) 0%,
@@ -133,15 +166,6 @@ header {
         rgba(255, 255, 255, 0.3) 40%,
         rgba(255, 255, 255, 0) 78%
     );
-}
-
-.card-front {
-    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eceef2 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 42px 28px;
 }
 
 .side-line {
@@ -170,7 +194,7 @@ header {
     width: 420px;
     height: 295px;
     border-radius: 0 0 210px 210px;
-    background: 
+    background:
         radial-gradient(circle at 22% 88%, rgba(255, 134, 126, 0.9) 0%, transparent 55%),
         radial-gradient(circle at 68% 45%, rgba(164, 240, 152, 0.92) 0%, transparent 60%),
         linear-gradient(135deg, #6ec8f5 0%, #9ceab8 55%, #f89b92 100%);
@@ -179,7 +203,6 @@ header {
     justify-content: center;
     overflow: hidden;
 }
-
 
 .front-content {
     text-align: center;
@@ -212,21 +235,6 @@ header {
     font-size: 20px;
     color: #1f2124;
     z-index: 2;
-}
-
-.card-back {
-    transform: rotateY(180deg);
-    background: 
-        radial-gradient(circle at 12% 92%, rgba(255, 134, 130, 0.92) 0%, transparent 52%),
-        radial-gradient(circle at 42% 18%, rgba(173, 242, 166, 0.88) 0%, transparent 55%),
-        radial-gradient(circle at 92% 88%, rgba(255, 255, 255, 0.95) 0%, transparent 48%),
-        linear-gradient(125deg, #74cdf7 0%, #99e5db 48%, #83ccf5 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 52px 64px 30px;
-    text-align: center;
 }
 
 .back-content {
@@ -269,13 +277,15 @@ header {
     text-align: center;
 }
 
+.ebalo {
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+}
+
 @media (max-width: 768px) {
     .scene {
         height: 540px;
-    }
-
-    .card-front {
-        padding: 0 22px 20px;
     }
 
     .side-line {
@@ -303,10 +313,6 @@ header {
         font-size: 16px;
     }
 
-    .card-back {
-        padding: 36px 24px 22px;
-    }
-
     .back-content h2 {
         font-size: 23px;
         margin-bottom: 14px;
@@ -320,10 +326,12 @@ header {
     .back-address {
         font-size: 18px;
     }
-}
 
-.ebalo {   
-    width: 100vw;
-    height: 100vh;
-    background-size: cover;
+    .card-front .card-surface {
+        padding: 0 22px 20px;
+    }
+
+    .card-back .card-surface {
+        padding: 36px 24px 22px;
+    }
 }
