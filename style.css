@@ -1,0 +1,329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e6e8ec;
+    background-image: radial-gradient(circle at 50% 50%, #f5f6f8 0%, #dcdfe5 100%);
+    color: #1c1d1f;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 20px;
+}
+
+header {
+    z-index: 10;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 44px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #2b2d30;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+    position: relative;
+    transition: opacity 0.3s ease;
+}
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -3px;
+    left: 0;
+    background-color: #1c1d1f;
+    transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.scene {
+    width: 100%;
+    max-width: 860px;
+    height: 490px;
+    perspective: 1600px;
+    margin: auto 0;
+}
+
+.card-tilt {
+    --glare-x: 50%;
+    --glare-y: 50%;
+    --glare-opacity: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1.5px solid #2b2d30;
+    outline: 1px solid rgba(43, 45, 48, 0.2);
+    outline-offset: -8px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    user-select: none;
+}
+
+.glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; 
+    z-index: 20;
+    opacity: var(--glare-opacity);
+    transition: opacity 0.35s ease;
+    background: 
+        radial-gradient(
+            circle 340px at var(--glare-x) var(--glare-y),
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(255, 255, 255, 0.25) 38%,
+            rgba(255, 255, 255, 0) 75%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.22) 45%,
+            rgba(210, 245, 255, 0.18) 55%,
+            transparent 80%
+        );
+    mix-blend-mode: soft-light;
+}
+
+.card-back .glare {
+    mix-blend-mode: overlay;
+    background: radial-gradient(
+        circle 360px at var(--glare-x) var(--glare-y),
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.3) 40%,
+        rgba(255, 255, 255, 0) 78%
+    );
+}
+
+.card-front {
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eceef2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 42px 28px;
+}
+
+.side-line {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 135px;
+    background-color: #6b6e73;
+    z-index: 5;
+}
+
+.side-line.left {
+    left: 11%;
+}
+
+.side-line.right {
+    right: 11%;
+}
+
+.arch-wrapper {
+    margin-bottom: -48px;
+    z-index: 1;
+}
+
+.arch-gradient {
+    width: 420px;
+    height: 295px;
+    border-radius: 0 0 210px 210px;
+    background: 
+        radial-gradient(circle at 22% 88%, rgba(255, 134, 126, 0.9) 0%, transparent 55%),
+        radial-gradient(circle at 68% 45%, rgba(164, 240, 152, 0.92) 0%, transparent 60%),
+        linear-gradient(135deg, #6ec8f5 0%, #9ceab8 55%, #f89b92 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+.front-content {
+    text-align: center;
+    z-index: 2;
+}
+
+.front-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: #1a1b1d;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.front-content .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: #46494e;
+}
+
+.card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #1f2124;
+    z-index: 2;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: 
+        radial-gradient(circle at 12% 92%, rgba(255, 134, 130, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 42% 18%, rgba(173, 242, 166, 0.88) 0%, transparent 55%),
+        radial-gradient(circle at 92% 88%, rgba(255, 255, 255, 0.95) 0%, transparent 48%),
+        linear-gradient(125deg, #74cdf7 0%, #99e5db 48%, #83ccf5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 52px 64px 30px;
+    text-align: center;
+}
+
+.back-content {
+    max-width: 640px;
+    margin: auto 0;
+}
+
+.back-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #18191b;
+    margin-bottom: 22px;
+}
+
+.back-content p {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #1e2022;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.back-content p:last-child {
+    margin-bottom: 0;
+}
+
+.back-address {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #1c1d1f;
+    letter-spacing: 0.3px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #6b6e73;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .scene {
+        height: 540px;
+    }
+
+    .card-front {
+        padding: 0 22px 20px;
+    }
+
+    .side-line {
+        height: 85px;
+    }
+
+    .arch-gradient {
+        width: 260px;
+        height: 210px;
+    }
+
+    .arch-wrapper {
+        margin-bottom: -30px;
+    }
+
+    .front-content h1 {
+        font-size: 36px;
+    }
+
+    .front-content .subtitle {
+        font-size: 18px;
+    }
+
+    .card-footer {
+        font-size: 16px;
+    }
+
+    .card-back {
+        padding: 36px 24px 22px;
+    }
+
+    .back-content h2 {
+        font-size: 23px;
+        margin-bottom: 14px;
+    }
+
+    .back-content p {
+        font-size: 13.5px;
+        line-height: 1.6;
+    }
+
+    .back-address {
+        font-size: 18px;
+    }
+}
+
+.ebalo {   
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+}

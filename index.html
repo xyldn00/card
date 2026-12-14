@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка — Даша</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="menu">
+            <ul>
+                <li><a href="#" onclick="flipTo(false); return false;">Обо мне</a></li>
+                <li><a href="#" onclick="flipTo(true); return false;">Услуги</a></li>
+                <li><a href="#" onclick="flipTo(false); return false;">Контакты</a></li>
+                <li><a href="eblo.html" >Мое ебло</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="scene">
+        <div class="card-tilt" id="cardTilt">
+            <div class="card" id="businessCard">
+                
+                <div class="card-face card-front">
+                    <div class="glare"></div>
+
+                    <div class="side-line left"></div>
+                    <div class="side-line right"></div>
+
+                    <div class="arch-wrapper">
+                        <div class="arch-gradient">
+                        </div>
+                    </div>
+
+                    <div class="front-content">
+                        <h1>ПРИВЕТ, Я ДАША!</h1>
+                        <p class="subtitle">я проффесионально ничего не делаю</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>www.dasha.fashion</span>
+                        <span>dasha@cool.ru</span>
+                    </div>
+                </div>
+
+                <div class="card-face card-back">
+                    <div class="glare"></div>
+
+                    <div class="back-content">
+                        <h2>FASHION IS MY PROFESSION</h2>
+                        <p>Я очень круто ничего не делаю, и проффесионально трачу деньги, ведь Моргенштерну все купила мама</p>
+                        <p>Так же я умею писать полнейшую хрень, по типу сказки как морж покушал мяска. Морж сидел на бревне и пел грустую песню: о том как он хочет есть, как вдруг к нему пришла тупая касатка и съела его</p>
+                    </div>
+
+                    <div class="back-address">
+                        Какой-то пиздец под Нижним
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <p class="hint">Поводи мышкой или пальцем для блеска • Нажми, чтобы перевернуть</p>
+</body>
+</html>
